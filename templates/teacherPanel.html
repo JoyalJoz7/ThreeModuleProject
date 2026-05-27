@@ -86,12 +86,19 @@
                     
                 </div>
                 <div class="logout-sec text-white">
-                    <a href="{% url 'Homepg' %}" class="logout-a text-white">logout</a>
+                    <a href="{% url 'Homepg' %}" class="logout-a text-white" style="text-decoration: none;">logout</a>
                 </div>
             </div>
             <div class="col-auto w-100 col-md-10 p-0">
                 <h3 class="tution bg-dark text-white">TUTION CENTRE</h3>
                 <div class="container text-center">
+                    {% for msg in messages %}
+                    <h6>
+                    <div class="alert alert-danger mt-3" >
+                        {{ msg }}
+                    </div>
+                    </h6>
+                    {% endfor %}
                     <div class="row row-cols-auto" id="cards">
                         <div class="col">
                             <h4>Admin Menu</h4>

@@ -53,26 +53,27 @@ def add_teacher(request):
         user_type=request.POST['text']
         cou=request.POST['course'] 
         image=request.FILES.get('img')
-
-        #check if username already exists
+       
         if CustomUser.objects.filter(username=username).exists():
             messages.success(request,'Username already exists.')
             return redirect('teacherSignup')
-
-        #check if email already exists
+        
         if CustomUser.objects.filter(email=email).exists():
             messages.success(request,'Email already exists.')
             return redirect('teacherSignup')
 
         if Teacher.objects.filter(Phone_number=contact).exists():
-            messages.success(request,'Phone no already exists.')
+            messages.success(request,'Phone_no already exists.')
+            return redirect('teacherSignup')
+
+        if not contact.isdigit() or len(contact) != 10:
+            messages.error(request, 'Phone number must be 10 Digits')
             return redirect('teacherSignup')
 
         if not email.endswith('.com'):
             messages.success(request,'Invalid email')
             return redirect('teacherSignup')
-
-        #create user and teacher entries after all validations pass
+      
         user = CustomUser.objects.create_user(
             username=username,
             first_name=firstname,
@@ -107,21 +108,27 @@ def add_student(request):
         cou=request.POST['course'] 
         image=request.FILES.get('img')
 
-        #check if username already exists
+
         if CustomUser.objects.filter(username=username).exists():
             messages.success(request,'Username already exists.')
             return redirect('studentSignup')
 
-        #check if email already exists
         if CustomUser.objects.filter(email=email).exists():
             messages.success(request,'Email already exists.')
             return redirect('studentSignup')
+
+        if Student.objects.filter(Phone_number=contact).exists():
+            messages.success(request,'Phone_no already exists.')
+            return redirect('teacherSignup')
+
+        if not contact.isdigit() or len(contact) != 10:
+            messages.error(request, 'Phone number must be 10 Digits')
+            return redirect('teacherSignup')
 
         if not email.endswith('.com'):
             messages.success(request,'Invalid email')
             return redirect('studentSignup')
 
-        #create user and teacher entries after all validations pass
         user = CustomUser.objects.create_user(
             username=username,
             first_name=firstname,
@@ -140,9 +147,9 @@ def add_student(request):
         )
         student.save()
         messages.success(request,'Registration Successful! Please wait for admin approval.')
-        return redirect('Loginpg')
+        return redirect('loginpg')
 
-    return redirect('Loginpg')
+    return redirect('loginpg')
 
 def adminPanel(request):
     unapproved_count=CustomUser.objects.filter(status=0).count()

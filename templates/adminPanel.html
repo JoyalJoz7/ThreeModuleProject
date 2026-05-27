@@ -50,6 +50,16 @@
             padding: 5px;
             font-size: 20px;
         }
+        #left-link{
+            background-color: rgb(120, 171, 247);;
+        }
+        .nav-link{
+            color:white;
+        }
+        .nav-link:hover{
+            cursor: pointer;
+            color: black;
+        }
     </style>
   </head>
   <body>
@@ -62,12 +72,12 @@
                     </a>   
                     <ul class="nav nav-pills flex-column mt-4">
                         <li class="nav-item">
-                            <a href="" class="nav-link text-white">
+                            <a href="" class="nav-link text-white" id="left-link">
                                 <i class="fs-5 fa fa-gauge"></i><span class="fs-4 ms-3 d-none d-sm-inline">Dashboard</span>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="{% url 'approvedisapprove' %}" class="nav-link text-white">
+                            <a href="{% url 'approvedisapprove' %}" class="nav-link">
                                 Approve & Disapprove
                                 {% if unapproved_count %}
                                     <span class="badge badge-success">
@@ -83,12 +93,19 @@
                     
                 </div>
                 <div class="logout-sec text-white">
-                    <a href="{% url 'Homepg' %}" class="logout-a text-white">logout</a>
+                    <a href="{% url 'Homepg' %}" class="logout-a text-white" style="text-decoration: none;">logout</a>
                 </div>
             </div>
             <div class="col-auto w-100 col-md-10 p-0">
                 <h3 class="tution bg-dark text-white">TUTION CENTRE</h3>
                 <div class="container text-center">
+                    {% for msg in messages %}
+                    <h6>
+                    <div class="alert mt-3" >
+                        {{ msg }}
+                    </div>
+                    </h6>
+                    {% endfor %}
                     <div class="row row-cols-auto" id="cards">
                         <div class="col">
                             <h4>Admin Menu</h4>

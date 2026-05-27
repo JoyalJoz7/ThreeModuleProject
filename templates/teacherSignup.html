@@ -136,15 +136,15 @@
       </select>
       
       <button type="submit" class="signup-button">Sign Up</button>
-    </form>
-    {% for msg in messages %}
+      {% for msg in messages %}
         <h6>
           <div class="alert alert-danger mt-3" >
             {{ msg }}
           </div>
         </h6>
-        {% endfor %}
-    <p>Already have an account? <a href="">Log In</a></p>
+      {% endfor %}
+    </form>
+    <p>Already have an account? <a href="{% url 'loginpg' %}">Log In</a></p>
 
     
   </div>

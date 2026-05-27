@@ -116,7 +116,13 @@
             <input type="password" class="login-input" name="password" placeholder="Password" required>
             <button type="submit" class="login-button">Log In</button>
             
-            
+            {% for msg in messages %}
+              <h6 style="width: 300px;">
+              <div class="alert mt-3 text-danger" >
+                  {{ msg }}
+              </div>
+              </h6>
+            {% endfor %}
         </form>
         <p>
             
